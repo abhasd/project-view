@@ -1,4 +1,4 @@
-name: Long Usage
+name: Build and Deploy
 
 on:
   push:
@@ -14,35 +14,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  convert_and_build:
+  build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
-      - name: Convert project.md to HTML (like build.sh)
-        uses: docker://pandoc/core:3.8
-        with:
-          args: >-
-            static/project.md
-            -t html
-            --strip-comments
-            --standalone=false
-            -o build/project.html
+      - name: Install pandoc
+        run: sudo apt-get update && sudo apt-get install -y pandoc
 
-      - name: Build index.html (like build.sh)
-        run: |
-          sed "/<!-- PROJECT_MD_HTML -->/{
-            r build/project.html
-            d
-          }" static/prebuild.html > index.html
+      - name: Build site
+        run: ./build.sh
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./
+          path: ./build
 
   deploy:
-    needs: convert_and_build
+    needs: build
     runs-on: ubuntu-24.04
     steps:
       - name: Deploy to GitHub Pages
