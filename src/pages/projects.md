@@ -8,25 +8,21 @@ title: "Projects"
 
 <div class="featured-grid">
 
-<a class="project-card-link" href="https://graph-tools.pages.dev/" target="_blank">
-<div class="project-card">
-
+<div class="project-card" data-url="https://graph-tools.pages.dev/">
 ### Graph Tools
 
 A web application for drawing graphs
 
 <p class="tech-stack"><strong>Tech Stack</strong>: Javascript, HTML Canvas</p>
-</div></a>
+</div>
 
-<a class="project-card-link" href="https://prog-pic.clprojects.workers.dev/" target="_blank">
-<div class="project-card">
-
+<div class="project-card" data-url="https://prog-pic.clprojects.workers.dev/">
 ### Prog Pic
 
 Edit images programmatically
 
 <p class="tech-stack"><strong>Tech Stack</strong>: Javascript, HTML Canvas</p>
-</div></a>
+</div>
 
 </div>
 

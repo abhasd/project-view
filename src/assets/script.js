@@ -161,6 +161,7 @@ if (document.readyState === "loading") {
 function init() {
   loadRepos();
   initScrollSpy();
+  initProjectCardLinks();
 }
 
 function initScrollSpy() {
@@ -184,4 +185,27 @@ function initScrollSpy() {
   );
 
   sections.forEach((section) => observer.observe(section));
+}
+
+function initProjectCardLinks() {
+  const cards = document.querySelectorAll(".project-card[data-url]");
+  cards.forEach((card) => {
+    card.addEventListener("click", (e) => {
+      // Don't navigate if clicking on a link inside the card
+      if (e.target.closest("a")) return;
+      const url = card.getAttribute("data-url");
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
+    });
+    // Keyboard accessibility
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        card.click();
+      }
+    });
+    // Make it focusable
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `Open ${card.querySelector("h3")?.textContent || "project"}`);
+  });
 }
