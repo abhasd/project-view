@@ -21,7 +21,7 @@ cp "$ASSETS_DIR"/script.js "$BUILD_DIR"/
 YEAR=$(date +%Y)
 
 # Convert each markdown page to HTML fragment
-projects_html=$(pandoc "$PAGES_DIR/projects.md" -t html --strip-comments --standalone=false)
+projects_html=$(pandoc "$PAGES_DIR/projects.md" -t html --strip-comments)
 
 # Title from projects page frontmatter
 title=$(grep -m1 '^title:' "$PAGES_DIR/projects.md" | sed 's/^title:[[:space:]]*//' | sed 's/^"//' | sed 's/"$//' | sed "s/^'//" | sed "s/'$//")
